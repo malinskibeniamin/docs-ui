@@ -26,18 +26,12 @@ If not, {url-git-dl}[download and install] the git package for your system.
 
 == Node.js
 
-You need Node.js installed on your machine to use Antora, including the default UI.
-Antora follows the Node.js release schedule, so we advise that you choose an active long term support (LTS) release of Node.js.
-We recommend using the latest active Node.js LTS version.
-While you can use other versions of Node.js, Antora is only tested against LTS releases.
+Use the Node.js version pinned in the UI repository's `.nvmrc` file to match CI.
+With nvm, run these commands from the repository root:
 
-To check whether you have Node.js installed, and which version, open a terminal and type:
-
+ $ nvm install
+ $ nvm use
  $ node --version
-
-You should see a version string, such as:
-
- v10.15.3
 
 If the command fails with an error, it means you don't have Node.js installed.
 The best way to install Node.js is to use nvm (Node Version Manager).

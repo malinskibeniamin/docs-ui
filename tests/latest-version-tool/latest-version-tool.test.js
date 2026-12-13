@@ -5,7 +5,7 @@
 // the attributes the version-fetcher extension sets on streaming's latest
 // version.
 //
-// agentTools.js is an ES module and CI runs Node 18, so it is loaded through
+// To isolate browser globals, load the agentTools.js ES module through
 // vm with its single export rewritten into a global assignment (see
 // tests/chat-panel-navigation for the same harness and why).
 

@@ -19,12 +19,8 @@ const esbuild = require('esbuild')
 
 const ROOT = path.join(__dirname, '..', '..')
 
-// kapaScope.js is an ES module (it is bundled into AskAI.bundle.js by esbuild)
-// in a package without "type": "module", so require() of it throws
-// "Unexpected token 'export'" on Node 18 and 20, which is what CI runs. Only
-// Node 22.12+ can require() ESM directly. Transform it to CommonJS with the same
-// esbuild the bundle uses, then compile it as a module, so the test exercises
-// the real source on every Node version rather than a copy.
+// Transform the ES module with the same esbuild the bundle uses, then
+// compile it as CommonJS so the test exercises the real source.
 function loadEsm (relPath) {
   const filename = path.join(ROOT, relPath)
   const { code } = esbuild.transformSync(fs.readFileSync(filename, 'utf8'), { format: 'cjs', loader: 'js' })

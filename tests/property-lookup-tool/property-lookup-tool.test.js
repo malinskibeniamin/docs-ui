@@ -12,7 +12,7 @@
 // one with an alias, and one with a uint64 default. The sample in src/static
 // has none of default_topic_replications or write_caching_default.
 //
-// agentTools.js is an ES module and CI runs Node 18, so it is loaded through
+// To isolate browser globals, load the agentTools.js ES module through
 // vm with its single export rewritten into a global assignment (see
 // tests/latest-version-tool for the same harness).
 

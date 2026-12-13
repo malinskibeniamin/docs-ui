@@ -114,7 +114,7 @@ Layouts select partials to compose pages. Helpers in `src/helpers/` provide temp
 - `console-config-migrator/go.mod` - Go dependencies for config migrator WASM
 
 ## Prerequisites
-- Node.js 18+
+- Node.js (use the version in `.nvmrc`)
 - Gulp CLI (install globally: `npm install -g gulp-cli`)
 - Go 1.22.3+ (for building WASM modules)
 

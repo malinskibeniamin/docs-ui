@@ -17,14 +17,8 @@ const vm = require('node:vm')
 const TOOLS = path.join(__dirname, '../../src/js/react/agentTools.js')
 const PANEL = path.join(__dirname, '../../src/js/19-chat-panel.js')
 
-// agentTools.js is an ES module, but this repo has no "type": "module" and CI
-// runs Node 18, which will not reparse a .js file as ESM the way newer Node
-// does — a dynamic import() here passes locally and throws
-// "Unexpected token 'export'" in CI. Load it through vm instead, rewriting its
-// single export into a global assignment (top-level const/let stay in the
-// script's lexical scope and never reach the context object, so the rewrite has
-// to be an assignment). Version independent, and it matches the vm approach the
-// other suites in this repo use.
+// Expose the module's export to the vm context. Top-level const and let
+// declarations stay in the script's lexical scope, so use a global assignment.
 //
 // agentTools.js touches the DOM only inside execute(), so stubbed globals are
 // enough to drive the two navigation tools.

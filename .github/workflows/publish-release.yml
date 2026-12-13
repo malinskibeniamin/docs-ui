@@ -34,7 +34,7 @@
 
         - uses: actions/setup-node@v4
           with:
-            node-version: 18
+            node-version-file: .nvmrc
             # Cache the npm download cache (~/.npm), keyed by the lockfile. More
             # reliable than caching node_modules: it's saved as a post-step even
             # when a later step fails, so it survives the cancelled-on-timeout
